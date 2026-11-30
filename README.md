@@ -1,43 +1,44 @@
 # KRS — POLE OF WONDERS (Mo‘jizalar maydoni)
 
-A classroom game for 3 teams. Open `index.html` in a browser and play. No installation needed.
+A classroom game for 3 teams, in Uzbek, Russian and English. Open `index.html` in a browser and play. No installation needed.
 
 ## 1. What each file does
-- `index.html` — the page structure (buttons, areas).
+- `index.html` — the page structure (buttons, start screens).
 - `style.css` — colors, layout, animations.
 - `script.js` — all game rules (wheel, turns, scoring, podium). Do not edit unless you know JavaScript.
-- `questions.js` — the questions and hidden answers.
-- `config.js` — the game title and the 3 team names.
+- `lang.js` — all button/message texts in 3 languages and the 3 keyboards.
+- `questions.js` — the questions and hidden answers in 3 languages.
+- `config.js` — the game title, the wheel chances and the prize for guessing the whole word.
 - `README.md` — this guide.
 
-## 2. Change the title and team names
-Open `config.js`, change only the text inside the quotes, save. Scores and rules are not affected.
+## 2. Start screens
+When the page opens, teams see 4 screens: rules → team names → language → fair play → READY. Team names are typed there (an empty name becomes "Team 1/2/3" in the chosen language).
 
-### Change the wheel chances
-In `config.js`, edit the numbers under `wheelChances`. They are the percent chance of each result, and they should add up to 100 (if not, the game scales them to 100). The wheel always keeps 20 equal-size sectors.
+## 3. Change the title, wheel chances or word prize
+Open `config.js` and change only the text in quotes or the numbers. Wheel chances are percents and should add up to 100 (if not, the game scales them). The wheel always keeps 20 equal-size sectors.
 
-## 3. Replace or add questions
-Open `questions.js`. Each question looks like this:
-`{ question: "Your question?", answer: "ANSWER" },`
-Copy a line to add a question, delete a line to remove one. Every line ends with a comma except the last. Answers may contain spaces. Write answers in capital letters using only the 26 letters A–Z (the keyboard is QWERTY). Spaces are allowed. The number of rounds equals the number of questions.
+## 4. Replace or add questions
+Open `questions.js`. Each question is one block with three versions (`uz`, `ru`, `en`), each with a `question` and an `answer`. Copy a whole block to add a question; separate blocks with a comma. Rules for answers:
+- Write answers in capital letters. Use only letters of that language's keyboard (Uzbek/English: A–Z; Russian: Cyrillic).
+- Two-word answers must contain the space, for example `"POLIAKRIL KISLOTASI"`. Players must type the space in GUESS THE WORD.
+- An apostrophe in an answer (bo‘lgan, ma’lum) gets its own box, and an apostrophe key appears on the keyboard only in that round.
+- Check the Russian and English versions: they were translated for you and should be reviewed.
+- The number of rounds equals the number of questions.
 
-## 4. Test locally
-Put all files in one folder and double-click `index.html`. Use Chrome, Edge, or Firefox. Press F11 for full screen on the projector.
+## 5. Test locally
+Put all files in one folder and double-click `index.html` (Chrome, Edge or Firefox). Use the FULL SCREEN button on the projector (Esc or the same button exits).
 
-## 5. Create a GitHub repository
-Sign in at github.com → click **+** (top right) → **New repository** → name it, choose **Public**, do not tick "Add a README" → **Create repository**.
+## 6. Create a GitHub repository
+Sign in at github.com → **+** (top right) → **New repository** → name it, choose **Public**, do not tick "Add a README" → **Create repository**.
 
-## 6. Upload the files
-In your repository click **Add file → Upload files**, drag all 6 files in (`index.html` must be at the top level, not inside a folder), then click **Commit changes**.
+## 7. Upload the files
+**Add file → Upload files**, drag in all 7 files (unzip first if you have a ZIP; `index.html` must be at the top level, not in a folder), then **Commit changes**.
 
-## 7. Turn on GitHub Pages
-**Settings → Pages → Source: Deploy from a branch → Branch: main, folder: / (root) → Save.**
-
-## 8. Get your public link
-Wait 1–2 minutes and refresh the Pages screen. The link appears at the top, like `https://YOURNAME.github.io/REPOSITORY/`.
+## 8. Turn on GitHub Pages and get the link
+**Settings → Pages → Source: Deploy from a branch → Branch: main, folder: / (root) → Save.** After 1–2 minutes the public link appears at the top, like `https://YOURNAME.github.io/REPOSITORY/`.
 
 ## 9. Update the game later
-**Add file → Upload files**, upload the changed file with the same name (for example `questions.js`), click **Commit changes**. The link updates in about a minute. If you still see the old version, press Ctrl+F5.
+**Add file → Upload files**, upload the changed files with the same names (for example `questions.js`), **Commit changes**. Wait a minute and press Ctrl+F5 (or use a private window).
 
 ## Rules in short
-Teams play 1 → 2 → 3 → 1 → 2 → 3 … each turn starts with 3 opportunities (one spin = one letter). The round continues until the whole word is found, either letter by letter or with GUESS THE WORD (+1000, available before a spin; a wrong guess costs one opportunity), or until you press FINISH GAME. BANKRUPT removes the spin plus one more opportunity. +1 / +2 EXTRA CHANCE adds that many opportunities and also gives a letter guess for that spin with no points (so a team that starts with 3 ends up with 3 after +1, or 4 after +2). +1 LETTER: the team taps any empty box in the word and that letter is revealed everywhere (no points). FINISH GAME ignores the unfinished round's Round Scores. If teams tie for first, ask the leader for a live tie-break question.
+Teams play in a circle, each turn starts with 3 opportunities (one spin + one letter). A round lasts until the word is found (letter by letter or with GUESS THE WORD, +500 by default, only for the active team); the next round starts with the team after the last one. BANKRUPT: the team loses all remaining opportunities. 0: a letter with no points. +1 LETTER: tap an empty box in the word. +1/+2 EXTRA CHANCE: a no-points letter plus extra opportunities. The PENALTY button makes the current team lose all its remaining opportunities. FINISH GAME ignores the unfinished round's scores. For a tie for first place, ask the leader for a live tie-break question.
