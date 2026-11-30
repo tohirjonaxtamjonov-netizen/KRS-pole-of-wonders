@@ -137,11 +137,14 @@ $("finishBtn").onclick=()=>{if(S.phase==="over"||S.phase==="setup")return;if(S.e
 spinBtn.onclick=spin;
 
 /* ---------- full screen ---------- */
-const fsBtn=$("fsBtn"),de=document.documentElement;
-if(!de.requestFullscreen)fsBtn.hidden=true;
-fsBtn.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else de.requestFullscreen().catch(()=>{});};
-document.addEventListener("fullscreenchange",()=>{fsLabel();fitKeys();renderWord();});
-const fsLabel=()=>{fsBtn.textContent=document.fullscreenElement?t("exitFs"):t("fs");};
+const fsBtns=document.querySelectorAll(".fsBtn"),de=document.documentElement;
+const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsEnter=de.requestFullscreen||de.webkitRequestFullscreen,fsExit=document.exitFullscreen||document.webkitExitFullscreen;
+if(!fsEnter)fsBtns.forEach(b=>{b.hidden=true;});
+fsBtns.forEach(b=>{b.onclick=()=>{try{const r=fsOn()?fsExit.call(document):fsEnter.call(de);if(r&&r.catch)r.catch(()=>{});}catch(e){}};});
+const fsLabel=()=>{const x=fsOn()?t("exitFs"):t("fs");fsBtns.forEach(b=>{b.textContent=x;});};
+const fsChanged=()=>{fsLabel();fitKeys();renderWord();};
+document.addEventListener("fullscreenchange",fsChanged);document.addEventListener("webkitfullscreenchange",fsChanged);
 
 /* ---------- rendering ---------- */
 function renderWord(){
@@ -164,7 +167,7 @@ function ui(){
  const act=S.phase!=="ended"&&S.phase!=="over";
  $("roundInfo").textContent=`${t("round")} ${S.qi+1} / ${Q.length}`;fsLabel();
  $("turn").innerHTML=act?`${esc(t("turn"))}: <b>${esc(nm(S.active))}</b><br>${esc(t("opps"))}: <b>${S.opps}</b>`:"";
- $("teams").innerHTML=S.names.map((n,i)=>`<div class="team${act&&i===S.active?" active":""}"><h3>${esc(n)}</h3><div>${esc(t("overall"))}: <b>${S.overall[i]}</b></div><div>${esc(t("roundScore"))}: <b>${S.round[i]}</b></div><div class="opp">${act&&i===S.active?esc(t("opps"))+": "+S.opps:""}</div></div>`).join("");
+ $("teams").innerHTML=S.names.map((n,i)=>`<div class="team${act&&i===S.active?" active":""}"><h3>${esc(n)}</h3><div class="sc"><div><small>${esc(t("overall"))}</small><b>${S.overall[i]}</b></div><div><small>${esc(t("roundScore"))}</small><b>${S.round[i]}</b></div></div></div>`).join("");
  $("teams").hidden=S.entering;$("entry").hidden=!S.entering;
  const can=canAct();spinBtn.disabled=S.phase!=="spin"||S.entering;wordBtn.disabled=!can;$("penaltyBtn").disabled=!can;
  wordBtn.innerHTML=`${esc(t("guessWord"))}<small>${esc(nm(S.active))}</small>`;
