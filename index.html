@@ -11,30 +11,55 @@
   <header>
     <span id="roundInfo"></span>
     <h1 id="title"></h1>
-    <button id="finishBtn" class="btn small">FINISH GAME</button>
+    <button id="fsBtn" class="btn small"></button>
+    <button id="finishBtn" class="btn small" data-i18n="finish"></button>
   </header>
   <aside id="left">
     <div id="wheelBox"><div id="pointer"></div><svg id="wheel" viewBox="-200 -200 400 400"></svg></div>
-    <button id="spinBtn" class="btn big">SPIN</button>
+    <button id="spinBtn" class="btn big" data-i18n="spin"></button>
     <div id="result"></div>
+    <div id="turn"></div>
+    <button id="penaltyBtn" class="btn small warn" data-i18n="penalty"></button>
   </aside>
   <main>
     <section id="top"><div id="question"></div><div id="word"></div></section>
     <section id="teams"></section>
+    <section id="entry" hidden>
+      <input id="eInput" autocomplete="off" spellcheck="false">
+      <button id="eSpace" class="btn small" data-i18n="space"></button><button id="eBack" class="btn small">⌫</button><button id="eOk" class="btn" data-i18n="submit"></button><button id="eNo" class="btn ghost" data-i18n="cancel"></button>
+    </section>
     <section id="bottom">
       <div id="status"></div>
       <div id="keyboard"></div>
-      <div class="actions">
-        <button id="wordBtn" class="btn">GUESS THE WORD</button>
-        <button id="nextBtn" class="btn big" hidden>NEXT ROUND ▶</button>
+      <div class="actions" id="actionsRow">
+        <button id="wordBtn" class="btn"></button>
+        <button id="nextBtn" class="btn big" hidden></button>
       </div>
     </section>
   </main>
 </div>
-<div id="modal" hidden><div class="dlg"><p id="mText"></p><input id="mInput" hidden autocomplete="off" spellcheck="false"><div class="mBtns"><button id="mYes" class="btn">YES</button><button id="mNo" class="btn ghost">CANCEL</button></div></div></div>
+
+<div id="setup">
+  <div class="card">
+    <div class="cardTop"><span id="stepNo"></span><div id="langbar"><button class="lb" data-l="uz">UZ</button><button class="lb" data-l="ru">RU</button><button class="lb" data-l="en">EN</button></div></div>
+    <section class="step" data-step="1"><h2 data-i18n="rulesTitle"></h2><ol id="rulesList"></ol>
+      <div class="nav"><span></span><button class="btn" data-go="2" data-i18n="understood"></button></div></section>
+    <section class="step" data-step="2" hidden><h2 data-i18n="namesTitle"></h2><p data-i18n="namesHint"></p>
+      <input class="nameIn" maxlength="22"><input class="nameIn" maxlength="22"><input class="nameIn" maxlength="22">
+      <div class="nav"><button class="btn ghost" data-go="1" data-i18n="back"></button><button class="btn" data-go="3" data-i18n="nextStep"></button></div></section>
+    <section class="step" data-step="3" hidden><h2 data-i18n="langTitle"></h2><p data-i18n="langHint"></p>
+      <div id="langBig"><button class="lb big" data-l="uz">O‘ZBEKCHA</button><button class="lb big" data-l="ru">РУССКИЙ</button><button class="lb big" data-l="en">ENGLISH</button></div>
+      <div class="nav"><button class="btn ghost" data-go="2" data-i18n="back"></button><button class="btn" data-go="4" data-i18n="nextStep"></button></div></section>
+    <section class="step" data-step="4" hidden><h2 data-i18n="fairTitle"></h2><ul id="fairList"></ul>
+      <div class="nav"><button class="btn ghost" data-go="3" data-i18n="back"></button><button class="btn" id="readyBtn" data-i18n="ready"></button></div></section>
+  </div>
+</div>
+
+<div id="modal" hidden><div class="dlg"><p id="mText"></p><div class="mBtns"><button id="mYes" class="btn"></button><button id="mNo" class="btn ghost"></button></div></div></div>
 <div id="podium" hidden></div>
 <script src="config.js"></script>
 <script src="questions.js"></script>
+<script src="lang.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

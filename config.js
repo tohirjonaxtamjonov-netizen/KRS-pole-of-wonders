@@ -3,24 +3,24 @@ const CONFIG = {
   // Game title shown at the top
   gameTitle: "KRS — POLE OF WONDERS",
 
-  // Team names (keep exactly 3). Playing order: 1 → 2 → 3 → 1 ...
-  teamNames: [
-    "Team 1",   // <-- Team 1 name
-    "Team 2",   // <-- Team 2 name
-    "Team 3"    // <-- Team 3 name
-  ],
+  // Default team names, used only when a team leaves its name empty at the start.
+  // Leave "" to use "Team 1 / Team 2 / Team 3" in the chosen language.
+  teamNames: ["", "", ""],
+
+  // Points for guessing the whole word
+  wordBonus: 500,
 
   // Chance of landing on each wheel result, in percent. TOTAL must be 100.
   // (The wheel always has 20 equal-size sectors; only the chances change.)
   wheelChances: {
-    "50": 26,                 // 3 sectors, COMMON
-    "100": 18,                // 3 sectors, UNCOMMON
-    "300": 17,                // 3 sectors, RARE
-    "500": 11,                // 2 sectors, LEGENDARY
     "0": 5,                   // 1 sector
-    "BANKRUPT": 3,            // 3 sectors
-    "+1 LETTER": 10,          // 3 sectors
-    "+1 EXTRA CHANCE": 6,     // 1 sector
-    "+2 EXTRA CHANCES": 4     // 1 sector
+    "100": 30,                // 6 sectors, COMMON
+    "150": 20,                // 4 sectors, UNCOMMON
+    "200": 15,                // 3 sectors, RARE
+    "250": 10,                // 2 sectors, LEGENDARY
+    "BANKRUPT": 5,            // 1 sector
+    "+1 LETTER": 5,           // 1 sector
+    "+1 EXTRA CHANCE": 5,     // 1 sector
+    "+2 EXTRA CHANCES": 5     // 1 sector
   }
 };
